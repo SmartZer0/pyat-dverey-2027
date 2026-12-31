@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Новогодняя открытка: пять дверей в 2027 год.">
+  <meta name="theme-color" content="#070b16">
+  <title>Пять дверей в 2027</title>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body class="home">
+  <a class="skip" href="#doors">К дверям</a>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="night" aria-hidden="true">
+    <svg class="night__ornament night__ornament--tl" viewBox="0 0 180 180" fill="none">
+      <path d="M18 92 V28 H82" stroke="#d4b06a" stroke-width="1"/>
+      <path d="M28 92 V38 H82" stroke="#d4b06a" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="82" cy="28" r="3" fill="#d4b06a"/>
+      <path d="M118 22 L122 34 L134 38 L122 42 L118 54 L114 42 L102 38 L114 34 Z" stroke="#e8d7b0" stroke-width="0.8"/>
+    </svg>
+    <svg class="night__ornament night__ornament--tr" viewBox="0 0 180 180" fill="none">
+      <path d="M162 92 V28 H98" stroke="#d4b06a" stroke-width="1"/>
+      <circle cx="98" cy="28" r="3" fill="#d4b06a"/>
+      <circle cx="138" cy="58" r="16" stroke="#c9d4ee" stroke-width="0.8"/>
+      <circle cx="138" cy="58" r="7" stroke="#c9d4ee" stroke-width="0.6"/>
+    </svg>
+    <svg class="night__ornament night__ornament--bl" viewBox="0 0 180 180" fill="none">
+      <path d="M18 88 V152 H82" stroke="#d4b06a" stroke-width="1"/>
+      <path d="M40 130 H96" stroke="#d4b06a" stroke-width="0.6"/>
+      <path d="M48 118 L52 128 L62 132 L52 136 L48 146 L44 136 L34 132 L44 128 Z" stroke="#e8d7b0" stroke-width="0.8"/>
+    </svg>
+    <svg class="night__ornament night__ornament--br" viewBox="0 0 180 180" fill="none">
+      <path d="M162 88 V152 H98" stroke="#d4b06a" stroke-width="1"/>
+      <circle cx="124" cy="124" r="22" stroke="#d4b06a" stroke-width="0.7"/>
+      <circle cx="124" cy="124" r="3" fill="#d4b06a"/>
+    </svg>
+    <svg class="night__stars" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M140 160 L210 210 L290 150 L360 230" fill="none" stroke="rgba(232,215,176,0.28)" stroke-width="0.8"/>
+      <path d="M860 120 L940 180 L1040 140 L1120 210" fill="none" stroke="rgba(201,212,238,0.24)" stroke-width="0.8"/>
+      <circle cx="140" cy="160" r="2" fill="#e8d7b0"/>
+      <circle cx="210" cy="210" r="1.6" fill="#e8d7b0"/>
+      <circle cx="290" cy="150" r="2.2" fill="#f4ead8"/>
+      <circle cx="360" cy="230" r="1.5" fill="#e8d7b0"/>
+      <circle cx="860" cy="120" r="1.8" fill="#d7e0f5"/>
+      <circle cx="940" cy="180" r="2" fill="#d7e0f5"/>
+      <circle cx="1040" cy="140" r="1.5" fill="#d7e0f5"/>
+      <circle cx="1120" cy="210" r="2.1" fill="#d7e0f5"/>
+      <path d="M80 620 Q 300 560 520 640 T 980 600" fill="none" stroke="rgba(212,176,106,0.16)" stroke-width="1"/>
+    </svg>
+    <div class="night__glow"></div>
+  </div>
+
+  <div class="home-shell">
+    <div class="home-intro">
+      <p class="home-kicker reveal">новогодняя открытка</p>
+      <h1 class="home-title reveal">Пять дверей <span>в 2027</span></h1>
+
+      <div class="home-lead reveal">
+        <p>С наступающим 2027-м.</p>
+        <p>Этот год был разным, а вы — те самые люди, с которыми хочется встретить следующий.</p>
+        <p>Откройте свою дверь. Там короткое письмо именно вам.</p>
+      </div>
+      <p class="home-sign reveal">От Виталика</p>
+    </div>
+
+    <nav id="doors" aria-label="Личные страницы">
+      <ul class="doors">
+        <li>
+          <a class="door door--anya reveal" href="anya/">
+            <span class="door__mark" aria-hidden="true">А</span>
+            <span class="door__index">01</span>
+            <span class="door__name">Аня</span>
+            <span class="door__hint">вайб, МГУ и немного ангельского света</span>
+            <span class="door__go">открыть</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door--liza reveal" href="liza/">
+            <span class="door__mark" aria-hidden="true">Л</span>
+            <span class="door__index">02</span>
+            <span class="door__name">Лиза</span>
+            <span class="door__hint">прямо, сильно и по делу</span>
+            <span class="door__go">открыть</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door--nastya reveal" href="nastya/">
+            <span class="door__mark" aria-hidden="true">Н</span>
+            <span class="door__index">03</span>
+            <span class="door__name">Настя</span>
+            <span class="door__hint">тепло, которое никуда не девается</span>
+            <span class="door__go">открыть</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door--gena reveal" href="gena/">
+            <span class="door__mark" aria-hidden="true">Г</span>
+            <span class="door__index">04</span>
+            <span class="door__name">Гена</span>
+            <span class="door__hint">история, стадион и вечер с друзьями</span>
+            <span class="door__go">открыть</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door--vanya reveal" href="vanya/">
+            <span class="door__mark" aria-hidden="true">В</span>
+            <span class="door__index">05</span>
+            <span class="door__name">Ваня</span>
+            <span class="door__hint">спорт, расчёт и старая дружба</span>
+            <span class="door__go">открыть</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="home-year">2027</p>
+  </div>
+
+  <script src="assets/js/card.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

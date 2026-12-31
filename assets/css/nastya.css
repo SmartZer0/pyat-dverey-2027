@@ -1,0 +1,228 @@
+:root {
+  --focus: #f0c2b6;
+  --veil: #24181c;
+}
+
+body.page-nastya {
+  color: #f6ebe4;
+  background:
+    radial-gradient(ellipse 42% 34% at 82% 12%, rgba(196, 112, 108, 0.22), transparent 55%),
+    radial-gradient(ellipse 36% 30% at 12% 78%, rgba(168, 108, 78, 0.18), transparent 52%),
+    linear-gradient(180deg, #2c1c20 0%, #24181c 48%, #1c1416 100%);
+}
+
+.quiet {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.quiet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.quiet__spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  animation: float-spot 16s ease-in-out infinite;
+}
+
+.quiet__spot--a {
+  width: 240px;
+  height: 240px;
+  left: 6%;
+  top: 16%;
+  background: rgba(214, 140, 120, 0.16);
+}
+
+.quiet__spot--b {
+  width: 280px;
+  height: 280px;
+  right: 4%;
+  bottom: 10%;
+  background: rgba(168, 96, 88, 0.18);
+  animation-delay: -6s;
+}
+
+.quiet__spot--c {
+  width: 180px;
+  height: 180px;
+  right: 28%;
+  top: 8%;
+  background: rgba(232, 186, 150, 0.1);
+  animation-delay: -10s;
+}
+
+.quiet__cat,
+.quiet__bird,
+.quiet__cup,
+.quiet__plant,
+.quiet__moon {
+  position: absolute;
+  opacity: 0.34;
+}
+
+.quiet__cat {
+  left: 3%;
+  bottom: 8%;
+  width: min(28vw, 170px);
+}
+
+.quiet__bird {
+  right: 6%;
+  top: 16%;
+  width: min(24vw, 150px);
+}
+
+.quiet__cup {
+  right: 8%;
+  bottom: 12%;
+  width: min(18vw, 110px);
+}
+
+.quiet__plant {
+  left: 6%;
+  top: 18%;
+  width: min(16vw, 100px);
+}
+
+.quiet__moon {
+  right: 22%;
+  bottom: 28%;
+  width: 64px;
+  opacity: 0.22;
+}
+
+.page-nastya .topbar,
+.page-nastya .letter-page {
+  position: relative;
+  z-index: 1;
+}
+
+.page-nastya .topbar {
+  color: #e4c8be;
+}
+
+.page-nastya .letter-page {
+  width: min(760px, calc(100% - 36px));
+}
+
+.page-nastya .kicker {
+  color: #e7b7a8;
+}
+
+.nastya-hero {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+
+.page-nastya .person-name {
+  font-weight: 400;
+}
+
+.page-nastya .portrait__frame {
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 8px rgba(58, 36, 40, 0.9),
+    0 0 0 9px rgba(240, 210, 200, 0.22),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.page-nastya .portrait img {
+  object-position: center 30%;
+  filter: saturate(0.95);
+}
+
+.page-nastya .headline,
+.page-nastya .letter {
+  color: #f3e4dc;
+}
+
+.margin-note {
+  position: relative;
+  margin: 34px 0 0;
+  max-width: 26rem;
+  padding: 18px 20px 16px;
+  background: #f7ebe3;
+  color: #4a302c;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  transform: rotate(-1.4deg);
+}
+
+.margin-note::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: -8px;
+  width: 54px;
+  height: 14px;
+  background: rgba(196, 112, 108, 0.55);
+}
+
+.margin-note p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.page-nastya .wish {
+  color: #f0c2b6;
+}
+
+.page-nastya .pager a {
+  color: #f6ebe4;
+  border-color: rgba(246, 235, 228, 0.32);
+}
+
+.page-nastya .pager a:hover,
+.page-nastya .pager a:focus-visible {
+  background: rgba(231, 183, 168, 0.12);
+  border-color: #e7b7a8;
+}
+
+@keyframes float-spot {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, -16px, 0); }
+}
+
+@media (min-width: 800px) {
+  .nastya-hero {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .margin-note {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 799px) {
+  .quiet__plant,
+  .quiet__moon,
+  .quiet__cup {
+    opacity: 0.2;
+  }
+
+  .quiet__cat,
+  .quiet__bird {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet__spot {
+    animation: none;
+  }
+
+  .margin-note {
+    transform: none;
+  }
+}

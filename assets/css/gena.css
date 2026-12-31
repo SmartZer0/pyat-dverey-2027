@@ -1,0 +1,249 @@
+:root {
+  --focus: #e4c98a;
+  --veil: #16130f;
+}
+
+body.page-gena {
+  color: #f3ead6;
+  background:
+    radial-gradient(ellipse 32% 26% at 8% 16%, rgba(228, 201, 138, 0.12), transparent 55%),
+    radial-gradient(ellipse 30% 24% at 92% 80%, rgba(120, 92, 48, 0.16), transparent 55%),
+    linear-gradient(180deg, #1c1813 0%, #16130f 55%, #110e0b 100%);
+}
+
+.archive {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.archive__hourglass,
+.archive__column,
+.archive__book,
+.archive__scroll,
+.archive__laurel,
+.archive__ball,
+.archive__whistle,
+.archive__goal,
+.archive__boots,
+.archive__compass {
+  position: absolute;
+  opacity: 0.46;
+}
+
+.archive__hourglass {
+  left: 3%;
+  top: 10%;
+  width: min(12vw, 92px);
+}
+
+.archive__column {
+  left: 2.5%;
+  top: 30%;
+  width: min(12vw, 108px);
+}
+
+.archive__book {
+  left: 2.5%;
+  top: 54%;
+  width: min(15vw, 160px);
+}
+
+.archive__scroll {
+  left: 3%;
+  bottom: 7%;
+  width: min(15vw, 160px);
+}
+
+.archive__laurel {
+  left: 8%;
+  top: 72%;
+  width: min(10vw, 100px);
+  opacity: 0.28;
+}
+
+.archive__ball {
+  right: 3.5%;
+  top: 11%;
+  width: min(12vw, 120px);
+}
+
+.archive__whistle {
+  right: 4%;
+  top: 30%;
+  width: min(12vw, 120px);
+}
+
+.archive__compass {
+  right: 3.5%;
+  top: 46%;
+  width: min(12vw, 120px);
+}
+
+.archive__boots {
+  right: 3%;
+  top: 64%;
+  width: min(13vw, 140px);
+}
+
+.archive__goal {
+  right: 2.5%;
+  bottom: 6%;
+  width: min(16vw, 180px);
+}
+
+.archive__label {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(228, 201, 138, 0.42);
+  writing-mode: vertical-rl;
+}
+
+.archive__label--left {
+  left: 16px;
+  top: 44%;
+}
+
+.archive__label--right {
+  right: 16px;
+  top: 38%;
+}
+
+.page-gena .letter-page {
+  width: min(740px, calc(100% - 36px));
+}
+
+.page-gena .letter-page::before {
+  content: "";
+  position: absolute;
+  inset: -18px -22px -28px;
+  z-index: -1;
+  background: rgba(17, 14, 11, 0.8);
+  box-shadow: 0 0 0 1px rgba(228, 201, 138, 0.12);
+}
+
+.page-gena .topbar,
+.page-gena .letter-page {
+  position: relative;
+  z-index: 1;
+}
+
+.page-gena .topbar {
+  color: #c9bea4;
+}
+
+.page-gena .kicker {
+  color: #d4b06a;
+}
+
+.gena-hero {
+  display: grid;
+  gap: 22px;
+}
+
+.page-gena .portrait__frame {
+  background: #e8dcc4;
+  padding: 8px 8px 22px;
+  width: calc(var(--portrait) + 16px);
+  height: auto;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+}
+
+.page-gena .portrait img {
+  width: var(--portrait);
+  height: var(--portrait);
+  object-position: center 18%;
+  filter: saturate(0.88) contrast(1.04);
+}
+
+.page-gena .portrait__shade {
+  inset: 8px 8px 22px;
+}
+
+.page-gena .portrait figcaption {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3a3328;
+}
+
+.page-gena .letter {
+  color: #e4d8c0;
+}
+
+.manuscript {
+  margin-top: 34px;
+  max-width: 32rem;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(228, 201, 138, 0.35);
+}
+
+.manuscript p {
+  margin: 0;
+  color: #e8d7b0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.page-gena .wish {
+  color: #e4c98a;
+}
+
+.page-gena .pager a {
+  color: #f3ead6;
+  border-color: rgba(243, 234, 214, 0.3);
+}
+
+.page-gena .pager a:hover,
+.page-gena .pager a:focus-visible {
+  background: rgba(212, 176, 106, 0.12);
+  border-color: #d4b06a;
+}
+
+@media (min-width: 800px) {
+  .gena-hero {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 1180px) {
+  .page-gena .letter-page {
+    width: min(760px, calc(100% - 380px));
+  }
+}
+
+@media (max-width: 1179px) {
+  .archive__hourglass,
+  .archive__column,
+  .archive__book,
+  .archive__scroll,
+  .archive__laurel,
+  .archive__ball,
+  .archive__whistle,
+  .archive__goal,
+  .archive__boots,
+  .archive__compass,
+  .archive__label {
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 799px) {
+  .archive__column,
+  .archive__laurel,
+  .archive__whistle,
+  .archive__compass,
+  .archive__boots,
+  .archive__label {
+    display: none;
+  }
+}

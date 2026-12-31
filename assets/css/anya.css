@@ -1,0 +1,286 @@
+:root {
+  --focus: #e8c27a;
+  --veil: #0b0812;
+}
+
+body.page-anya {
+  color: #efeaf6;
+  background:
+    radial-gradient(ellipse 46% 36% at 82% 8%, rgba(140, 124, 196, 0.22), transparent 55%),
+    radial-gradient(ellipse 34% 28% at 12% 18%, rgba(212, 160, 80, 0.12), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 10% 90%, rgba(90, 80, 150, 0.16), transparent 50%),
+    linear-gradient(180deg, #0b0812 0%, #140e22 52%, #0a0810 100%);
+}
+
+.campus {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.campus__tracks {
+  position: absolute;
+  inset: -10%;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 46px,
+      rgba(198, 206, 224, 0.05) 46px 47px
+    );
+  animation: drift-tracks 28s linear infinite;
+}
+
+.campus__beam {
+  position: absolute;
+  width: 28vw;
+  height: 80vh;
+  background: linear-gradient(180deg, rgba(232, 194, 122, 0.12), transparent 72%);
+  filter: blur(10px);
+  animation: beam 10s ease-in-out infinite;
+}
+
+.campus__beam--a {
+  left: 8%;
+  top: -10%;
+  transform: rotate(16deg);
+}
+
+.campus__beam--b {
+  right: 4%;
+  top: -8%;
+  transform: rotate(-18deg);
+  animation-delay: -4s;
+}
+
+.campus__vinyl {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #1a1224 0 16%, transparent 16.4% 18%, transparent 18.4%),
+    repeating-radial-gradient(circle, rgba(210, 214, 230, 0.09) 0 1px, transparent 1px 7px);
+}
+
+.campus__vinyl--lg {
+  right: -90px;
+  bottom: -100px;
+  width: min(54vw, 440px);
+  height: min(54vw, 440px);
+  opacity: 0.78;
+  animation: spin-vinyl 48s linear infinite;
+}
+
+.campus__vinyl--sm {
+  left: -70px;
+  top: 18%;
+  width: min(28vw, 180px);
+  height: min(28vw, 180px);
+  opacity: 0.4;
+  animation: spin-vinyl 36s linear infinite reverse;
+}
+
+.campus__stars,
+.campus__windows,
+.campus__msu {
+  position: absolute;
+}
+
+.campus__stars {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.campus__windows {
+  left: 3%;
+  bottom: 8%;
+  width: min(28vw, 180px);
+  opacity: 0.7;
+}
+
+.campus__msu {
+  right: 4%;
+  bottom: 8%;
+  width: min(42vw, 280px);
+  opacity: 0.38;
+}
+
+.campus__caption {
+  position: absolute;
+  right: 24px;
+  top: 78px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 194, 122, 0.38);
+  writing-mode: vertical-rl;
+}
+
+.page-anya .topbar,
+.page-anya .letter-page {
+  position: relative;
+  z-index: 1;
+}
+
+.page-anya .topbar {
+  color: #c9c3d6;
+}
+
+.page-anya .kicker {
+  color: #d7b06a;
+}
+
+.anya-hero {
+  display: grid;
+  gap: 22px;
+  align-items: end;
+}
+
+.anya-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(215, 176, 106, 0.55);
+  color: #e8c27a;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-anya .portrait__frame {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(214, 220, 235, 0.35),
+    0 0 0 8px rgba(12, 10, 18, 0.9),
+    0 0 0 9px rgba(214, 220, 235, 0.18),
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    0 0 36px rgba(212, 160, 80, 0.16);
+}
+
+.page-anya .portrait img {
+  object-position: center 22%;
+  filter: saturate(0.92) contrast(1.04);
+}
+
+.page-anya .headline {
+  color: #f6f1ea;
+}
+
+.page-anya .letter {
+  color: #ddd6e8;
+}
+
+.tickets {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.ticket {
+  position: relative;
+  max-width: 28rem;
+  padding: 16px 18px 16px 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent),
+    #16111f;
+  border: 1px dashed rgba(214, 220, 235, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.ticket:nth-child(2) {
+  justify-self: end;
+  transform: rotate(1.2deg);
+}
+
+.ticket:nth-child(1) {
+  transform: rotate(-1.1deg);
+}
+
+.ticket__label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d7b06a;
+}
+
+.ticket p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.page-anya .wish {
+  color: #e8c27a;
+}
+
+.page-anya .pager a {
+  color: #efeaf6;
+  border-color: rgba(239, 234, 246, 0.35);
+}
+
+.page-anya .pager a:hover,
+.page-anya .pager a:focus-visible {
+  background: rgba(215, 176, 106, 0.12);
+  border-color: #d7b06a;
+}
+
+@keyframes drift-tracks {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-47px, 18px, 0); }
+}
+
+@keyframes spin-vinyl {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes beam {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (min-width: 800px) {
+  .anya-hero {
+    grid-template-columns: 1fr auto;
+  }
+
+  .tickets {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 799px) {
+  .campus__windows,
+  .campus__caption,
+  .campus__vinyl--sm {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus__tracks,
+  .campus__vinyl,
+  .campus__beam {
+    animation: none;
+  }
+
+  .ticket:nth-child(1),
+  .ticket:nth-child(2) {
+    transform: none;
+  }
+}

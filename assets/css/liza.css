@@ -1,0 +1,242 @@
+:root {
+  --focus: #e0b089;
+  --veil: #141816;
+}
+
+body.page-liza {
+  color: #f3efe6;
+  background:
+    radial-gradient(ellipse 34% 28% at 8% 18%, rgba(196, 122, 74, 0.12), transparent 55%),
+    radial-gradient(ellipse 30% 26% at 92% 78%, rgba(36, 78, 62, 0.28), transparent 55%),
+    linear-gradient(180deg, #1a211d 0%, #141816 55%, #101412 100%);
+}
+
+.hall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hall__board,
+.hall__books,
+.hall__ball,
+.hall__net,
+.hall__whistle,
+.hall__clip {
+  position: absolute;
+  opacity: 0.42;
+}
+
+.hall__board {
+  left: 2.5%;
+  top: 12%;
+  width: min(18vw, 200px);
+}
+
+.hall__books {
+  left: 3%;
+  bottom: 8%;
+  width: min(14vw, 150px);
+}
+
+.hall__ball {
+  right: 3%;
+  top: 14%;
+  width: min(14vw, 130px);
+}
+
+.hall__net {
+  right: 2.5%;
+  top: 42%;
+  width: min(16vw, 170px);
+}
+
+.hall__whistle {
+  right: 4%;
+  bottom: 18%;
+  width: min(12vw, 110px);
+}
+
+.hall__clip {
+  left: 4%;
+  top: 52%;
+  width: min(11vw, 110px);
+}
+
+.hall__label {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(196, 122, 74, 0.42);
+  writing-mode: vertical-rl;
+}
+
+.hall__label--left {
+  left: 16px;
+  top: 46%;
+}
+
+.hall__label--right {
+  right: 16px;
+  top: 34%;
+}
+
+.page-liza .topbar,
+.page-liza .letter-page {
+  position: relative;
+  z-index: 1;
+}
+
+.page-liza .topbar {
+  color: #cfc6b6;
+}
+
+.page-liza .letter-page {
+  width: min(740px, calc(100% - 36px));
+}
+
+.page-liza .letter-page::before {
+  content: "";
+  position: absolute;
+  inset: -18px -22px -28px;
+  z-index: -1;
+  background: rgba(16, 20, 18, 0.78);
+  box-shadow: 0 0 0 1px rgba(196, 122, 74, 0.12);
+}
+
+.page-liza .kicker {
+  color: #c47a4a;
+}
+
+.liza-hero {
+  display: grid;
+  gap: 22px;
+}
+
+.page-liza .person-name {
+  letter-spacing: -0.05em;
+}
+
+.page-liza .portrait__frame {
+  border-radius: 0;
+  box-shadow:
+    0 0 0 1px #c47a4a,
+    10px 10px 0 rgba(20, 48, 38, 0.9);
+}
+
+.page-liza .portrait img {
+  object-position: center 24%;
+  filter: saturate(0.9) contrast(1.05);
+}
+
+.page-liza .headline {
+  max-width: 14em;
+}
+
+.page-liza .letter {
+  color: #e4ddd0;
+}
+
+.decision {
+  position: relative;
+  margin-top: 34px;
+  max-width: 32rem;
+  padding: 22px 22px 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    #1b221e;
+  border: 1px solid rgba(196, 122, 74, 0.4);
+  box-shadow: 12px 12px 0 rgba(12, 18, 16, 0.55);
+}
+
+.decision__kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c47a4a;
+}
+
+.decision__text {
+  margin: 0;
+  max-width: 24em;
+  color: #f3efe6;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.decision__seal {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  padding: 4px 8px;
+  border: 1px solid rgba(196, 122, 74, 0.7);
+  color: #e0b089;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+.page-liza .wish {
+  color: #e8d3bc;
+}
+
+.page-liza .pager a {
+  color: #f3efe6;
+  border-color: rgba(243, 239, 230, 0.3);
+}
+
+.page-liza .pager a:hover,
+.page-liza .pager a:focus-visible {
+  background: rgba(196, 122, 74, 0.14);
+  border-color: #c47a4a;
+}
+
+@media (min-width: 800px) {
+  .liza-hero {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 1180px) {
+  .page-liza .letter-page {
+    width: min(760px, calc(100% - 360px));
+  }
+}
+
+@media (max-width: 1179px) {
+  .hall__board,
+  .hall__books,
+  .hall__ball,
+  .hall__net,
+  .hall__whistle,
+  .hall__clip,
+  .hall__label {
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 799px) {
+  .hall__clip,
+  .hall__whistle,
+  .hall__label,
+  .hall__net {
+    display: none;
+  }
+
+  .decision__seal {
+    position: static;
+    display: inline-block;
+    margin-top: 14px;
+    transform: none;
+  }
+}

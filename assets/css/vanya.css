@@ -1,0 +1,309 @@
+:root {
+  --focus: #e4c98a;
+  --veil: #0c1c16;
+}
+
+body.page-vanya {
+  color: #f3efe4;
+  background:
+    radial-gradient(ellipse 32% 26% at 8% 18%, rgba(212, 176, 106, 0.12), transparent 55%),
+    radial-gradient(ellipse 28% 24% at 92% 78%, rgba(40, 90, 68, 0.28), transparent 55%),
+    linear-gradient(180deg, #123026 0%, #0c1c16 100%);
+}
+
+.court-market {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.court-market__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image:
+    linear-gradient(rgba(232, 220, 190, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 220, 190, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.court-market__scale,
+.court-market__coins,
+.court-market__bars,
+.court-market__ledger,
+.court-market__chart,
+.court-market__calc,
+.court-market__pie,
+.court-market__doc {
+  position: absolute;
+  opacity: 0.46;
+}
+
+.court-market__scale {
+  left: 3%;
+  top: 12%;
+  width: min(14vw, 150px);
+}
+
+.court-market__coins {
+  left: 3.5%;
+  top: 32%;
+  width: min(12vw, 120px);
+}
+
+.court-market__bars {
+  left: 2.5%;
+  top: 52%;
+  width: min(15vw, 170px);
+}
+
+.court-market__ledger {
+  left: 3.5%;
+  bottom: 7%;
+  width: min(12vw, 120px);
+}
+
+.court-market__chart {
+  right: 2.5%;
+  top: 12%;
+  width: min(16vw, 200px);
+}
+
+.court-market__calc {
+  right: 4%;
+  top: 34%;
+  width: min(10vw, 100px);
+}
+
+.court-market__pie {
+  right: 4%;
+  top: 54%;
+  width: min(11vw, 110px);
+}
+
+.court-market__doc {
+  right: 3.5%;
+  bottom: 7%;
+  width: min(12vw, 120px);
+}
+
+.court-market__label {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(228, 201, 138, 0.42);
+  writing-mode: vertical-rl;
+}
+
+.court-market__label--left {
+  left: 16px;
+  top: 44%;
+}
+
+.court-market__label--right {
+  right: 16px;
+  top: 42%;
+}
+
+.ticker {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid rgba(243, 239, 228, 0.1);
+  border-bottom: 1px solid rgba(243, 239, 228, 0.1);
+  background: rgba(8, 18, 14, 0.45);
+}
+
+.ticker__track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4b06a;
+  animation: ticker 28s linear infinite;
+}
+
+.page-vanya .topbar,
+.page-vanya .letter-page {
+  position: relative;
+  z-index: 1;
+}
+
+.page-vanya .topbar {
+  color: #c9c0aa;
+}
+
+.page-vanya .kicker {
+  color: #d4b06a;
+}
+
+.vanya-hero {
+  display: grid;
+  gap: 22px;
+}
+
+.since {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 4px 8px;
+  border: 1px solid rgba(212, 176, 106, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e4c98a;
+}
+
+.page-vanya .portrait__frame {
+  box-shadow:
+    0 0 0 1px rgba(212, 176, 106, 0.7),
+    0 0 0 7px rgba(12, 28, 22, 0.95),
+    0 0 0 8px rgba(243, 239, 228, 0.12);
+}
+
+.page-vanya .portrait__frame::before,
+.page-vanya .portrait__frame::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #d4b06a;
+  z-index: 2;
+}
+
+.page-vanya .portrait__frame::before {
+  top: 6px;
+  left: 6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.page-vanya .portrait__frame::after {
+  right: 6px;
+  bottom: 6px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.page-vanya .portrait img {
+  object-position: center 18%;
+  filter: saturate(0.92) contrast(1.04);
+}
+
+.page-vanya .letter-page {
+  width: min(740px, calc(100% - 36px));
+}
+
+.page-vanya .letter-page::before {
+  content: "";
+  position: absolute;
+  inset: -18px -22px -28px;
+  z-index: -1;
+  background: rgba(8, 18, 14, 0.8);
+  box-shadow: 0 0 0 1px rgba(212, 176, 106, 0.12);
+}
+
+.page-vanya .letter {
+  color: #e4dece;
+}
+
+.ledger {
+  margin-top: 32px;
+  max-width: 30rem;
+  padding: 16px 18px;
+  border: 1px solid rgba(212, 176, 106, 0.28);
+  background: rgba(8, 18, 14, 0.35);
+}
+
+.ledger__label {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4b06a;
+}
+
+.ledger p:last-child {
+  margin: 0;
+  color: #e4dece;
+}
+
+.page-vanya .wish {
+  color: #e4c98a;
+}
+
+.page-vanya .pager a {
+  color: #f3efe4;
+  border-color: rgba(243, 239, 228, 0.3);
+}
+
+.page-vanya .pager a:hover,
+.page-vanya .pager a:focus-visible {
+  background: rgba(212, 176, 106, 0.12);
+  border-color: #d4b06a;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (min-width: 800px) {
+  .vanya-hero {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 1180px) {
+  .page-vanya .letter-page {
+    width: min(760px, calc(100% - 380px));
+  }
+}
+
+@media (max-width: 1179px) {
+  .court-market__scale,
+  .court-market__coins,
+  .court-market__bars,
+  .court-market__ledger,
+  .court-market__chart,
+  .court-market__calc,
+  .court-market__pie,
+  .court-market__doc,
+  .court-market__label {
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 799px) {
+  .court-market__ledger,
+  .court-market__calc,
+  .court-market__doc,
+  .court-market__label {
+    display: none;
+  }
+
+  .court-market__scale,
+  .court-market__coins,
+  .court-market__bars,
+  .court-market__chart,
+  .court-market__pie {
+    opacity: 0.14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
+}
